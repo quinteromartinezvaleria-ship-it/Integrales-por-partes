@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Integrales por Partes</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f0f2f5;
+    padding:20px;
+}
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+h1{
+    text-align:center;
+    color:#1a73e8;
+}
+select,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    font-size:16px;
+}
+button{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+.paso{
+    background:#f8f9fa;
+    margin-top:10px;
+    padding:10px;
+    border-left:4px solid #1a73e8;
+}
+.resultado{
+    background:#34a853;
+    color:white;
+    padding:12px;
+    margin-top:15px;
+    border-radius:5px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Integrales por Partes</h1>
+
+<select id="ejercicio">
+    <option value="xe">∫ x·e^x dx</option>
+    <option value="xsin">∫ x·sin(x) dx</option>
+    <option value="xcos">∫ x·cos(x) dx</option>
+    <option value="xln">∫ x·ln(x) dx</option>
+</select>
+
+<button onclick="resolver()">Resolver</button>
+
+<div id="pasos"></div>
+<div id="resultado"></div>
+</div>
+
+<script>
+
+function resolver(){
+
+let tipo=document.getElementById("ejercicio").value;
+let pasos="";
+let resultado="";
+
+if(tipo==="xe"){
+
+pasos+=`
+<div class="paso">
+<b>Integral:</b> ∫ x·e<sup>x</sup> dx<br>
+u=x → du=dx<br>
+dv=e<sup>x</sup>dx → v=e<sup>x</sup><br><br>
+
+∫u dv = uv - ∫v du<br>
+
+= x·e<sup>x</sup> - ∫e<sup>x</sup>dx<br>
+= x·e<sup>x</sup> - e<sup>x</sup> + C
+</div>`;
+
+resultado="(x−1)e^x + C";
+
+}
+
+if(tipo==="xsin"){
+
+pasos+=`
+<div class="paso">
+<b>Integral:</b> ∫ x·sin(x) dx<br>
+u=x → du=dx<br>
+dv=sin(x)dx → v=-cos(x)<br><br>
+
+= -xcos(x)+∫cos(x)dx<br>
+= -xcos(x)+sin(x)+C
+</div>`;
+
+resultado="-xcos(x)+sin(x)+C";
+
+}
+
+if(tipo==="xcos"){
+
+pasos+=`
+<div class="paso">
+<b>Integral:</b> ∫ x·cos(x) dx<br>
+u=x → du=dx<br>
+dv=cos(x)dx → v=sin(x)<br><br>
+
+= xsin(x)-∫sin(x)dx<br>
+= xsin(x)+cos(x)+C
+</div>`;
+
+resultado="xsin(x)+cos(x)+C";
+
+}
+
+if(tipo==="xln"){
+
+pasos+=`
+<div class="paso">
+<b>Integral:</b> ∫ x·ln(x) dx<br>
+u=ln(x) → du=(1/x)dx<br>
+dv=x dx → v=x²/2<br><br>
+
+=(x²/2)ln(x)-∫(x²/2)(1/x)dx<br>
+
+=(x²/2)ln(x)-½∫x dx<br>
+
+=(x²/2)ln(x)-x²/4+C
+</div>`;
+
+resultado="(x²/2)ln(x)-x²/4+C";
+
+}
+
+document.getElementById("pasos").innerHTML=pasos;
+document.getElementById("resultado").innerHTML=
+`<div class="resultado">Resultado: ${resultado}</div>`;
+
+}
+
+</script>
+
+</body>
+</html>
